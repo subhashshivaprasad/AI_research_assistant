@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RAG Knowledge Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">RAG Assistant</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="section-label">STATUS</p>
+      <div class="db-status" id="dbStatus">
+        <span class="status-dot loading" id="statusDot"></span>
+        <span id="statusText">Checking...</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section" id="docsSection" style="display:none">
+      <p class="section-label">INDEXED DOCUMENTS</p>
+      <ul class="doc-list" id="docList"></ul>
+    </div>
+
+    <div class="sidebar-section">
+      <button class="btn-rebuild" id="rebuildBtn" onclick="rebuildDatabase()">
+        <span id="rebuildIcon">🔄</span> Rebuild Database
+      </button>
+      <div id="rebuildLog" class="rebuild-log" style="display:none"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="model-info">
+        <span class="badge">LLM</span> Gemini 3 Flash
+      </div>
+      <div class="model-info">
+        <span class="badge">EMB</span> MiniLM-L6-v2 (local)
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="chat-container" id="chatContainer">
+      <!-- Welcome -->
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon">🔍</div>
+        <h1 class="welcome-title">RAG Knowledge Assistant</h1>
+        <p class="welcome-sub">Ask anything about your indexed documents.<br>Powered by Gemini 3 Flash + local embeddings.</p>
+        <div class="suggestion-chips">
+          <button class="chip" onclick="fillInput('What is observational studies?')">What is observational studies?</button>
+          <button class="chip" onclick="fillInput('Explain the normal distribution')">Explain the normal distribution</button>
+          <button class="chip" onclick="fillInput('What is a p-value?')">What is a p-value?</button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages" id="messages"></div>
+    </div>
+
+    <!-- Input area -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="queryInput"
+          class="query-input"
+          placeholder="Ask a question about your documents..."
+          rows="1"
+          onkeydown="handleKeyDown(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendQuery()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+      <p class="input-hint">Press Enter to send · Shift+Enter for newline</p>
+    </div>
+  </main>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
